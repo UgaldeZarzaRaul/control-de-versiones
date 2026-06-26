@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Completa — Portafolio Web Express</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #2d3748; line-height: 1.7; }
+
+  .hero {
+    background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+    color: white;
+    padding: 48px 32px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 2rem; margin-bottom: 10px; }
+  .hero p { opacity: 0.85; font-size: 1.05rem; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 32px 16px; }
+
+  /* PHASE */
+  .phase {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: #1a365d;
+    color: white;
+  }
+  .phase-num {
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.1rem; flex-shrink: 0;
+  }
+  .phase-header h2 { font-size: 1.15rem; }
+  .phase-header small { opacity: 0.75; font-size: 0.85rem; }
+  .phase-body { padding: 24px; }
+
+  /* STEPS */
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .step-num {
+    background: #ebf4ff;
+    color: #1a365d;
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content h3 { font-size: 1rem; margin-bottom: 8px; color: #1a365d; }
+  .step-content p { font-size: 0.93rem; color: #4a5568; margin-bottom: 10px; }
+
+  /* CODE BLOCKS */
+  .cmd-block { margin: 10px 0; }
+  .cmd-label { font-size: 0.75rem; font-weight: 600; color: #718096; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  pre {
+    background: #1e2a3a;
+    color: #a8d8a8;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.88rem;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  pre .comment { color: #6b8fa8; }
+  pre .highlight { color: #ffd580; }
+  pre .error { color: #fc8181; }
+  pre .success { color: #68d391; }
+
+  /* FILE BLOCKS */
+  .file-block { margin: 10px 0; }
+  .file-label {
+    display: flex; align-items: center; gap: 8px;
+    background: #2d3748; color: #a0aec0;
+    padding: 8px 14px; border-radius: 8px 8px 0 0;
+    font-size: 0.8rem; font-family: monospace;
+  }
+  .file-label span { color: #68d391; font-weight: 600; }
+  .file-content {
+    background: #1a202c; color: #e2e8f0;
+    padding: 16px 18px;
+    border-radius: 0 0 8px 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.6;
+  }
+  .file-content .tag { color: #fc8181; }
+  .file-content .attr { color: #fbd38d; }
+  .file-content .val { color: #68d391; }
+  .file-content .css-prop { color: #76e4f7; }
+  .file-content .css-val { color: #fbd38d; }
+  .file-content .css-sel { color: #b794f4; }
+  .file-content .comment { color: #6b8fa8; }
+
+  /* TIPS / WARNINGS */
+  .tip, .warning, .success-box {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 0.9rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .tip { background: #ebf8ff; border-left: 4px solid #3182ce; color: #2b6cb0; }
+  .warning { background: #fffaf0; border-left: 4px solid #dd6b20; color: #744210; }
+  .success-box { background: #f0fff4; border-left: 4px solid #38a169; color: #276749; }
+  .tip-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; padding: 0; margin: 10px 0; }
+  .checklist li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+    font-size: 0.92rem;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: "☐";
+    position: absolute; left: 0;
+    color: #4299e1; font-size: 1rem;
+  }
+
+  /* ENTREGABLES TABLE */
+  .entregables { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .entregables th { background: #1a365d; color: white; padding: 12px 16px; text-align: left; font-size: 0.9rem; }
+  .entregables td { padding: 12px 16px; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+  .entregables tr:last-child td { border-bottom: none; }
+  .entregables .placeholder { color: #a0aec0; font-style: italic; }
+
+  /* COMMIT HISTORY */
+  .commit-history { margin: 10px 0; }
+  .commit {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .commit:last-child { border-bottom: none; }
+  .commit-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #4299e1; flex-shrink: 0; margin-top: 5px;
+  }
+  .commit-msg { font-family: monospace; font-size: 0.88rem; color: #2d3748; }
+  .commit-desc { font-size: 0.8rem; color: #718096; margin-top: 2px; }
+
+  /* CONFLICT VISUALIZATION */
+  .conflict-box {
+    background: #1a202c; border-radius: 8px;
+    padding: 16px; font-family: monospace; font-size: 0.85rem; margin: 10px 0;
+  }
+  .conflict-remote { color: #fc8181; }
+  .conflict-local { color: #68d391; }
+  .conflict-marker { color: #fbd38d; font-weight: bold; }
+  .conflict-resolved { color: #68d391; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.4rem; }
+    .phase-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .step { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🚀 Práctica: Portafolio Web Express</h1>
+  <p>Guía completa paso a paso · Desarrollo Web Integral · Mtro. René Peña Martínez</p>
+</div>
+
+<div class="container">
+
+  <!-- ANTES DE EMPEZAR -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">📋</div>
+      <div>
+        <h2>Antes de empezar — Requisitos</h2>
+        <small>Verifica que tienes todo instalado</small>
+      </div>
+    </div>
+    <div class="phase-body">
+      <ul class="checklist">
+        <li>Visual Studio Code instalado (code.visualstudio.com)</li>
+        <li>Git instalado — verificar con: <code style="background:#edf2f7;padding:2px 6px;border-radius:4px;font-size:0.85rem;">git --version</code></li>
+        <li>Cuenta en GitHub creada (github.com)</li>
+        <li>Git configurado con tu nombre y correo (ver paso a continuación)</li>
+      </ul>
+      <div class="cmd-block" style="margin-top:14px;">
+        <div class="cmd-label">⚙️ Configuración inicial de Git (solo se hace una vez)</div>
+        <pre>git config --global user.name <span class="highlight">"Tu Nombre Completo"</span>
+git config --global user.email <span class="highlight">"tu@correo.com"</span>
+git config --global init.defaultBranch main</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE I -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">I</div>
+      <div>
+        <h2>Configuración Local e Inicialización</h2>
+        <small>⏱ 10 minutos · Crear el proyecto y el primer commit</small>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Abrir la terminal en VS Code</h3>
+          <p>Presiona <strong>Ctrl + Ñ</strong> (en Windows/Linux) o ve a <strong>Terminal → New Terminal</strong>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Crear la carpeta del proyecto y entrar a ella</h3>
+          <div class="cmd-block">
+            <div class="cmd-label">💻 Terminal de VS Code</div>
+            <pre>mkdir portafolio-profesional
+cd portafolio-profesional</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Inicializar el repositorio Git local</h3>
+          <div class="cmd-block">
+            <pre>git init</pre>
+          </div>
+          <div class="success-box">
+            <span class="tip-icon">✅</span>
+            <span>Verás el mensaje: <code>Initialized empty Git repository in .../portafolio-profesional/.git/</code></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Crear el archivo <code>index.html</code></h3>
+          <p>Crea un nuevo archivo llamado <strong>index.html</strong> en la carpeta del proyecto y pega este código. <strong>Sustituye [TU NOMBRE COMPLETO]</strong> con tu nombre real.</p>
+          <div class="file-block">
+            <div class="file-label">📄 <span>index.html</span></div>
+            <div class="file-content"><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"es"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span> <span class="attr">content</span>=<span class="val">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Portafolio Profesional - [TU NOMBRE COMPLETO]<span class="tag">&lt;/title&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+
+  <span class="tag">&lt;header&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>Hola, soy un Ingeniero en Desarrollo Web<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span>Bienvenido a mi espacio de proyectos integrales.<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/header&gt;</span>
+
+  <span class="tag">&lt;main&gt;</span>
+    <span class="tag">&lt;section&gt;</span>
+      <span class="tag">&lt;h2&gt;</span>Habilidades Técnicas<span class="tag">&lt;/h2&gt;</span>
+      <span class="tag">&lt;ul&gt;</span>
+        <span class="tag">&lt;li&gt;</span>JavaScript / Node.js<span class="tag">&lt;/li&gt;</span>
+        <span class="tag">&lt;li&gt;</span>Control de Versiones (Git &amp; GitHub)<span class="tag">&lt;/li&gt;</span>
+        <span class="tag">&lt;li&gt;</span>Despliegue e Infraestructura Cloud<span class="tag">&lt;/li&gt;</span>
+      <span class="tag">&lt;/ul&gt;</span>
+    <span class="tag">&lt;/section&gt;</span>
+  <span class="tag">&lt;/main&gt;</span>
+
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Verificar el estado del repositorio</h3>
+          <div class="cmd-block">
+            <pre>git status</pre>
+          </div>
+          <div class="tip">
+            <span class="tip-icon">💡</span>
+            <span><strong>index.html aparecerá en ROJO</strong> — significa que Git lo detecta pero aún no lo rastrea (estado Untracked).</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <h3>Agregar al Staging Area y hacer el primer commit</h3>
+          <div class="cmd-block">
+            <pre>git add index.html
+git commit -m <span class="highlight">"feat: setup inicial del portafolio"</span></pre>
+          </div>
+          <div class="commit-history">
+            <div class="commit">
+              <div class="commit-dot" style="background:#68d391;"></div>
+              <div>
+                <div class="commit-msg">feat: setup inicial del portafolio</div>
+                <div class="commit-desc">← Tu historial ya tiene 1 commit ✓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FASE II -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">II</div>
+      <div>
+        <h2>Modificación, Nuevos Archivos y Segundo Commit</h2>
+        <small>⏱ 15 minutos · Agregar CSS y sección de contacto</small>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Crear el archivo <code>styles.css</code></h3>
+          <p>Crea un nuevo archivo llamado <strong>styles.css</strong> en la misma carpeta del proyecto.</p>
+          <div class="file-block">
+            <div class="file-label">🎨 <span>styles.css</span></div>
+            <div class="file-content"><span class="css-sel">body</span> {
+  <span class="css-prop">font-family</span>: <span class="css-val">'Segoe UI', Tahoma, Geneva, Verdana, sans-serif</span>;
+  <span class="css-prop">line-height</span>: <span class="css-val">1.6</span>;
+  <span class="css-prop">background-color</span>: <span class="css-val">#f4f7f6</span>;
+  <span class="css-prop">color</span>: <span class="css-val">#333</span>;
+  <span class="css-prop">padding</span>: <span class="css-val">20px</span>;
+}
+
+<span class="css-sel">header</span> {
+  <span class="css-prop">background</span>: <span class="css-val">#1a365d</span>;
+  <span class="css-prop">color</span>: <span class="css-val">#fff</span>;
+  <span class="css-prop">padding</span>: <span class="css-val">20px</span>;
+  <span class="css-prop">border-radius</span>: <span class="css-val">8px</span>;
+  <span class="css-prop">text-align</span>: <span class="css-val">center</span>;
+}
+
+<span class="css-sel">h2</span> {
+  <span class="css-prop">color</span>: <span class="css-val">#1a365d</span>;
+  <span class="css-prop">border-bottom</span>: <span class="css-val">2px solid #1a365d</span>;
+  <span class="css-prop">padding-bottom</span>: <span class="css-val">5px</span>;
+}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Actualizar <code>index.html</code> — vincular CSS y agregar contacto</h3>
+          <p>Abre <strong>index.html</strong> y realiza <strong>dos cambios</strong>:</p>
+          <p><strong>a)</strong> Dentro del <code>&lt;head&gt;</code>, agrega esta línea:</p>
+          <div class="file-block">
+            <div class="file-label">📄 <span>Agregar en el &lt;head&gt; de index.html</span></div>
+            <div class="file-content"><span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span> <span class="attr">href</span>=<span class="val">"styles.css"</span><span class="tag">&gt;</span></div>
+          </div>
+          <p style="margin-top:12px;"><strong>b)</strong> Antes de <code>&lt;/main&gt;</code>, agrega esta sección:</p>
+          <div class="file-block">
+            <div class="file-label">📄 <span>Agregar en el &lt;main&gt; de index.html</span></div>
+            <div class="file-content"><span class="tag">&lt;section&gt;</span>
+  <span class="tag">&lt;h2&gt;</span>Contacto<span class="tag">&lt;/h2&gt;</span>
+  <span class="tag">&lt;p&gt;</span>¿Tienes un proyecto en mente? Escríbeme a mi correo institucional.<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/section&gt;</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Revisar los cambios y hacer el segundo commit</h3>
+          <div class="cmd-block">
+            <pre>git status</pre>
+          </div>
+          <div class="tip">
+            <span class="tip-icon">💡</span>
+            <span>Git mostrará: <strong>styles.css</strong> en rojo (Untracked) e <strong>index.html</strong> en rojo/amarillo (Modified).</span>
+          </div>
+          <div class="cmd-block" style="margin-top:12px;">
+            <div class="cmd-label">💻 Agregar TODO y hacer commit</div>
+            <pre>git add .
+git commit -m <span class="highlight">"style: diseno visual y seccion de contacto"</span></pre>
+          </div>
+          <div class="commit-history" style="margin-top:12px;">
+            <div class="commit">
+              <div class="commit-dot" style="background:#4299e1;"></div>
+              <div>
+                <div class="commit-msg">style: diseno visual y seccion de contacto</div>
+                <div class="commit-desc">← Commit #2</div>
+              </div>
+            </div>
+            <div class="commit">
+              <div class="commit-dot"></div>
+              <div>
+                <div class="commit-msg">feat: setup inicial del portafolio</div>
+                <div class="commit-desc">← Commit #1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FASE III -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">III</div>
+      <div>
+        <h2>Conexión al Repositorio Remoto en GitHub</h2>
+        <small>⏱ 15 minutos · Subir el código a la nube</small>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Crear el repositorio en GitHub</h3>
+          <p>Abre <strong>github.com</strong> en tu navegador, inicia sesión y crea un nuevo repositorio con estas configuraciones:</p>
+          <ul class="checklist">
+            <li>Nombre: <strong>portafolio-profesional</strong> (exactamente así)</li>
+            <li>Visibilidad: <strong>Public</strong></li>
+            <li>❌ NO marcar "Add a README file"</li>
+            <li>❌ NO marcar ".gitignore"</li>
+            <li>❌ NO marcar "Choose a license"</li>
+          </ul>
+          <div class="warning">
+            <span class="tip-icon">⚠️</span>
+            <span>Si marcas alguna de esas casillas, el repositorio remoto tendrá commits que no existen localmente y dará error al hacer push.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Vincular y subir el código</h3>
+          <p>GitHub te mostrará la URL de tu repositorio. Cópiala y ejecuta estos comandos en la terminal de VS Code. <strong>Reemplaza TU-USUARIO con tu usuario real de GitHub.</strong></p>
+          <div class="cmd-block">
+            <pre>git remote add origin https://github.com/<span class="highlight">TU-USUARIO</span>/portafolio-profesional.git
+git branch -M main
+git push -u origin main</pre>
+          </div>
+          <div class="tip">
+            <span class="tip-icon">💡</span>
+            <span>El parámetro <strong>-u</strong> asocia permanentemente tu rama local <code>main</code> con la remota. La próxima vez solo necesitas escribir <code>git push</code>.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Validar en GitHub</h3>
+          <p>Recarga la página de tu repositorio en GitHub. Debes ver tus archivos <strong>index.html</strong> y <strong>styles.css</strong> ya alojados en la nube.</p>
+          <div class="success-box">
+            <span class="tip-icon">✅</span>
+            <span>Si ves los archivos en GitHub, ¡la conexión fue exitosa!</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FASE IV -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">IV</div>
+      <div>
+        <h2>Simulación y Resolución de Conflictos</h2>
+        <small>⏱ 15 minutos · Simular trabajo colaborativo real</small>
+      </div>
+    </div>
+    <div class="phase-body">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Cambio REMOTO — Editar en GitHub</h3>
+          <p>En la página de tu repositorio en GitHub:</p>
+          <ul style="padding-left:20px;font-size:0.92rem;color:#4a5568;">
+            <li>Haz clic sobre <strong>index.html</strong></li>
+            <li>Haz clic en el ícono del <strong>lápiz ✏️</strong> (editar)</li>
+            <li>Cambia el <code>&lt;h1&gt;</code> a: <code>&lt;h1&gt;Hola, soy un Ingeniero en Desarrollo Web 🚀&lt;/h1&gt;</code></li>
+            <li>Haz clic en <strong>"Commit changes..."</strong> (botón verde arriba a la derecha)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Cambio LOCAL — Editar en VS Code (sin hacer pull)</h3>
+          <p>Regresa a VS Code. <strong>Sin hacer git pull todavía.</strong> Edita la misma línea del <code>&lt;h1&gt;</code> en tu <strong>index.html</strong> local:</p>
+          <div class="file-block">
+            <div class="file-label">📄 <span>Cambiar en tu index.html local</span></div>
+            <div class="file-content"><span class="tag">&lt;h1&gt;</span>Hola, soy un Desarrollador Web Profesional llamado <span class="highlight">[TU NOMBRE COMPLETO]</span><span class="tag">&lt;/h1&gt;</span></div>
+          </div>
+          <p style="margin-top:10px;">Guarda el archivo y ejecuta:</p>
+          <div class="cmd-block">
+            <pre>git add .
+git commit -m <span class="highlight">"fix: actualizacion de titulo local"</span>
+git push origin main</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>El error — ¡Rechazo esperado!</h3>
+          <div class="cmd-block">
+            <div class="cmd-label">❌ La terminal mostrará algo como esto:</div>
+            <pre><span class="error"> ! [rejected]  main -> main (fetch first)
+error: failed to push some refs to 'github.com/...'
+hint: Updates were rejected because the remote contains work
+hint: that you do not have locally.</span></pre>
+          </div>
+          <div class="tip">
+            <span class="tip-icon">💡</span>
+            <span>Esto es normal y esperado. Git protege el historial bloqueando el push porque el servidor tiene un commit que tú no tienes localmente.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Traer el conflicto y resolverlo</h3>
+          <div class="cmd-block">
+            <div class="cmd-label">💻 Comando de rescate</div>
+            <pre>git pull origin main</pre>
+          </div>
+          <p style="margin-top:10px;">VS Code resaltará el conflicto en <strong>index.html</strong>. Verás algo así:</p>
+          <div class="conflict-box">
+<span class="conflict-marker">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (Current Change)</span>
+<span class="conflict-local">&lt;h1&gt;Hola, soy un Desarrollador Web Profesional llamado [TU NOMBRE]&lt;/h1&gt;</span>
+<span class="conflict-marker">=======</span>
+<span class="conflict-remote">&lt;h1&gt;Hola, soy un Ingeniero en Desarrollo Web 🚀&lt;/h1&gt;</span>
+<span class="conflict-marker">&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main (Incoming Change)</span>
+          </div>
+          <p>En VS Code aparecerán botones de opción. Haz clic en <strong>"Accept Current Change"</strong> o edita el archivo manualmente para que quede así:</p>
+          <div class="file-block">
+            <div class="file-label">✅ <span>Resultado final deseado</span></div>
+            <div class="file-content"><span class="conflict-resolved">&lt;h1&gt;Hola, soy un Desarrollador Web Profesional llamado [TU NOMBRE] 🚀&lt;/h1&gt;</span></div>
+          </div>
+          <p style="margin-top:12px;">Después de resolver, sella el conflicto:</p>
+          <div class="cmd-block">
+            <pre>git add .
+git commit -m <span class="highlight">"merge: resolucion de conflicto en titulo principal"</span>
+git push origin main</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">✓</div>
+        <div class="step-content">
+          <h3>Historial final esperado (4 commits)</h3>
+          <div class="commit-history">
+            <div class="commit">
+              <div class="commit-dot" style="background:#e53e3e;"></div>
+              <div>
+                <div class="commit-msg">merge: resolucion de conflicto en titulo principal</div>
+                <div class="commit-desc">← Commit #4 — fusión del conflicto</div>
+              </div>
+            </div>
+            <div class="commit">
+              <div class="commit-dot" style="background:#d69e2e;"></div>
+              <div>
+                <div class="commit-msg">fix: actualizacion de titulo local</div>
+                <div class="commit-desc">← Commit #3 — cambio local</div>
+              </div>
+            </div>
+            <div class="commit">
+              <div class="commit-dot" style="background:#4299e1;"></div>
+              <div>
+                <div class="commit-msg">style: diseno visual y seccion de contacto</div>
+                <div class="commit-desc">← Commit #2 — CSS y contacto</div>
+              </div>
+            </div>
+            <div class="commit">
+              <div class="commit-dot"></div>
+              <div>
+                <div class="commit-msg">feat: setup inicial del portafolio</div>
+                <div class="commit-desc">← Commit #1 — estructura base</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FASE V -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">V</div>
+      <div>
+        <h2>Despliegue en GitHub Pages</h2>
+        <small>⏱ 5 minutos · Tu sitio en vivo en internet</small>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Activar GitHub Pages</h3>
+          <ul class="checklist">
+            <li>En tu repositorio de GitHub, haz clic en <strong>Settings ⚙️</strong></li>
+            <li>En el menú izquierdo, haz clic en <strong>Pages</strong></li>
+            <li>En "Build and deployment → Branch", cambia <strong>None</strong> a <strong>main</strong></li>
+            <li>Haz clic en <strong>Save</strong></li>
+            <li>Ve a la pestaña <strong>Actions</strong> — espera a que el círculo 🟡 se vuelva ✅ (30-60 segundos)</li>
+            <li>Regresa a <strong>Settings → Pages</strong> — ya verás tu URL pública</li>
+          </ul>
+          <div class="success-box" style="margin-top:14px;">
+            <span class="tip-icon">🌐</span>
+            <span>Tu URL será algo como: <strong>https://TU-USUARIO.github.io/portafolio-profesional/</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE VI - ENTREGABLES -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">VI</div>
+      <div>
+        <h2>Entregables — 3 enlaces para el profesor</h2>
+        <small>📤 Copia estos 3 enlaces y envíalos</small>
+      </div>
+    </div>
+    <div class="phase-body">
+      <table class="entregables">
+        <tr>
+          <th>#</th>
+          <th>Qué entregar</th>
+          <th>Cómo obtenerlo</th>
+          <th>Ejemplo</th>
+        </tr>
+        <tr>
+          <td><strong>1</strong></td>
+          <td>Sitio en vivo (GitHub Pages)</td>
+          <td>Settings → Pages → tu URL</td>
+          <td class="placeholder">https://tu-usuario.github.io/portafolio-profesional/</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td>Historial de commits</td>
+          <td>En el repo, clic en "4 commits" (arriba derecha)</td>
+          <td class="placeholder">https://github.com/tu-usuario/portafolio-profesional/commits/main</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td>Repositorio en GitHub</td>
+          <td>La URL principal del repositorio</td>
+          <td class="placeholder">https://github.com/tu-usuario/portafolio-profesional</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- REFERENCIA RÁPIDA -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">📖</div>
+      <div>
+        <h2>Referencia Rápida — Todos los Comandos</h2>
+        <small>Copia y pega cuando los necesites</small>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="cmd-block">
+        <div class="cmd-label">🔵 Fase I — Inicialización</div>
+        <pre>mkdir portafolio-profesional
+cd portafolio-profesional
+git init
+git status
+git add index.html
+git commit -m "feat: setup inicial del portafolio"</pre>
+      </div>
+      <div class="cmd-block" style="margin-top:16px;">
+        <div class="cmd-label">🟢 Fase II — Segundo commit</div>
+        <pre>git status
+git add .
+git commit -m "style: diseno visual y seccion de contacto"</pre>
+      </div>
+      <div class="cmd-block" style="margin-top:16px;">
+        <div class="cmd-label">🟡 Fase III — Subir a GitHub</div>
+        <pre>git remote add origin https://github.com/TU-USUARIO/portafolio-profesional.git
+git branch -M main
+git push -u origin main</pre>
+      </div>
+      <div class="cmd-block" style="margin-top:16px;">
+        <div class="cmd-label">🔴 Fase IV — Resolver conflicto</div>
+        <pre>git add .
+git commit -m "fix: actualizacion de titulo local"
+git push origin main
+<span class="comment"># → Error [rejected] — esperado</span>
+git pull origin main
+<span class="comment"># → Resolver conflicto en VS Code, luego:</span>
+git add .
+git commit -m "merge: resolucion de conflicto en titulo principal"
+git push origin main</pre>
+      </div>
+      <div class="cmd-block" style="margin-top:16px;">
+        <div class="cmd-label">🔍 Comandos de diagnóstico útiles</div>
+        <pre>git status              <span class="comment"># Ver estado de archivos</span>
+git log --oneline       <span class="comment"># Ver historial de commits</span>
+git log --oneline --graph  <span class="comment"># Ver historial con ramas</span>
+git remote -v           <span class="comment"># Ver repositorios remotos vinculados</span></pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+</body>
+</html>
